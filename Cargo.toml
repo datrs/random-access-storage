@@ -10,4 +10,5 @@ readme = "README.md"
 edition = "2024"
 
 [dependencies]
+bytes = "1"
 thiserror = "1"

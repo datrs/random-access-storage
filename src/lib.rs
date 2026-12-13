@@ -16,14 +16,14 @@
 //! Your own random-access backend can be implemented like this:
 //!
 //! ```
-//! use random_access_storage::{BoxFuture, RandomAccess, RandomAccessError};
+//! use random_access_storage::{BoxFuture, Bytes, RandomAccess, RandomAccessError};
 //!
 //! struct MyRandomAccess {
 //!     // Add fields here
 //! }
 //!
 //! impl RandomAccess for MyRandomAccess {
-//!     fn write(&self, _offset: u64, _data: &[u8]) -> BoxFuture<Result<(), RandomAccessError>> {
+//!     fn write(&self, _offset: u64, _data: Bytes) -> BoxFuture<Result<(), RandomAccessError>> {
 //!         unimplemented!();
 //!     }
 //!
@@ -49,6 +49,8 @@
 //! }
 //! ```
 use std::{future::Future, pin::Pin};
+
+pub use bytes::Bytes;
 
 use thiserror::Error;
 
@@ -99,8 +101,17 @@ impl From<std::io::Error> for RandomAccessError {
 
 /// Interface for reading from, writing to and deleting from a
 /// randomly accessible storage of bytes.
+///
+/// Whether dropping a future returned by one of these methods cancels its operation
+/// is up to the implementation: some do the work when the method is called, others
+/// only when the future is polled. Await the future to know the operation has
+/// finished and to see its error.
 pub trait RandomAccess {
     /// Write bytes of `data` at an `offset` to the backend.
+    ///
+    /// `data` is owned so the returned future can be `'static` without copying it.
+    /// Convert a `Vec<u8>` with `Bytes::from(vec)`, which takes its allocation, and
+    /// a `&'static [u8]` with [Bytes::from_static]. Both avoid a copy.
     ///
     /// # Errors
     ///
@@ -108,7 +119,7 @@ pub trait RandomAccess {
     ///   a maximum capacity that would be exceeded by the write.
     ///
     /// * [RandomAccessError::IO] if an unexpected IO error occurred.
-    fn write(&self, offset: u64, data: &[u8]) -> BoxFuture<Result<(), RandomAccessError>>;
+    fn write(&self, offset: u64, data: Bytes) -> BoxFuture<Result<(), RandomAccessError>>;
 
     /// Read a sequence of bytes at an `offset` from the backend.
     ///
