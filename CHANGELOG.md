@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Removed
+
+
+
+## [6.0.0] - 2026-12-13
+
+### Added
+
 * Add `BoxFuture` type alias for owned, sendable futures
 * Re-export `bytes::Bytes`, the type of `RandomAccess::write`'s `data`
 
@@ -156,6 +166,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- next-url -->
 [Unreleased]: https://github.com/datrs/random-access-storage/compare/v6.0.0...HEAD
+[6.0.0]: https://github.com/datrs/random-access-storage/compare/v6.0.0...v6.0.0
 [6.0.0]: https://github.com/datrs/random-access-storage/compare/v5.0.0...v6.0.0
 [5.0.0]: https://github.com/datrs/random-access-storage/compare/v4.0.0...v5.0.0
 [4.0.0]: https://github.com/datrs/random-access-storage/compare/v3.0.0...v4.0.0
